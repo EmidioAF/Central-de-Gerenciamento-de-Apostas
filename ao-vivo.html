@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ao Vivo - BetMax Brasil</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#10B981',
+                        secondary: '#3B82F6'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+    <custom-navbar></custom-navbar>
+    
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-br from-gray-800 to-gray-900 py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Apostas Ao Vivo</h1>
+            <p class="text-xl text-gray-300">Acompanhe e aposte nos jogos que estão acontecendo agora!</p>
+        </div>
+    </section>
+
+    <!-- Live Matches -->
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-8">Jogos Ao Vivo Agora</h2>
+            <div class="space-y-6" id="live-matches-container">
+                <!-- Live matches will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Sports Filter -->
+    <section class="py-12 bg-gray-800">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-8">Filtrar por Esporte</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="bg-gray-700 rounded-lg p-6 text-center hover:bg-gray-600 transition-colors cursor-pointer" onclick="filterLiveMatches('football')">
+                    <i data-feather="activity" class="w-12 h-12 mx-auto mb-4 text-primary"></i>
+                    <h3 class="font-semibold">Futebol</h3>
+                </div>
+                <div class="bg-gray-700 rounded-lg p-6 text-center hover:bg-gray-600 transition-colors cursor-pointer" onclick="filterLiveMatches('basketball')">
+                    <i data-feather="basketball" class="w-12 h-12 mx-auto mb-4 text-primary"></i>
+                    <h3 class="font-semibold">Basquete</h3>
+                </div>
+                <div class="bg-gray-700 rounded-lg p-6 text-center hover:bg-gray-600 transition-colors cursor-pointer" onclick="filterLiveMatches('esports')">
+                    <i data-feather="cpu" class="w-12 h-12 mx-auto mb-4 text-primary"></i>
+                    <h3 class="font-semibold">Esports</h3>
+                </div>
+                <div class="bg-gray-700 rounded-lg p-6 text-center hover:bg-gray-600 transition-colors cursor-pointer" onclick="filterLiveMatches('all')">
+                    <i data-feather="zap" class="w-12 h-12 mx-auto mb-4 text-primary"></i>
+                    <h3 class="font-semibold">Todos</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <custom-footer></custom-footer>
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+    <script src="components/payment-modal.js"></script>
+    <script src="script.js"></script>
+<script>
+        feather.replace();
+        
+        let liveMatches = [];
+        let currentFilter = 'all';
+        
+        // Load live matches
+        async function loadLiveMatches() {
+            try {
+                const response = await fetch('https://api.betmaxbrasil.com/v1/matches/live');
+                liveMatches = await response.json();
+                renderLiveMatches();
+            } catch (error) {
+                loadSampleLiveMatches();
+            }
+        }
+        
+        function loadSampleLiveMatches() {
+            liveMatches = [
+                {
+                    id: 1,
+                    homeTeam: 'Flamengo',
+                    awayTeam: 'Palmeiras',
+                    homeScore: 2,
+                    awayScore: 1,
+                    minute: '78',
+                    sport: 'football',
+                    category: 'Futebol',
+                    odds: { home: 1.85, draw: 3.40, away: 4.20 }
+                },
+                {
+                    id: 2,
+                    homeTeam: 'Los Angeles Lakers',
+                    awayTeam: 'Golden State Warriors',
+                    homeScore: 98,
+                    awayScore: 95,
+                    quarter: '4',
+                    sport: 'basketball',
+                    category: 'Basquete',
+                    odds: { home: 1.95, away: 1.85 }
+                },
+                {
+                    id: 3,
+                    homeTeam: 'FaZe Clan',
+                    awayTeam: 'Team Liquid',
+                    homeScore: 12,
+                    awayScore: 8,
+                    sport: 'esports',
+                    category: 'Esports',
+                    game: 'CS:GO',
+                    odds: { home: 1.65, away: 2.20 }
+                }
+            ];
+            renderLiveMatches();
+        }
+        
+        function filterLiveMatches(sport) {
+            currentFilter = sport;
+            renderLiveMatches();
+        }
+        
+        function renderLiveMatches() {
+            const container = document.getElementById('live-matches-container');
+            const filteredMatches = currentFilter === 'all' 
+                ? liveMatches 
+                : liveMatches.filter(match => match.sport === currentFilter);
+            
+            if (filteredMatches.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12">
+                        <i data-feather="zap" class="w-16 h-16 mx-auto mb-4 text-gray-500"></i>
+                        <h3 class="text-xl font-semibold text-gray-400">Nenhum jogo ao vivo no momento</h3>
+                        <p class="text-gray-500">Volte mais tarde para acompanhar as partidas em tempo real.</p>
+                    </div>
+                `;
+                feather.replace();
+                return;
+            }
+            
+            container.innerHTML = filteredMatches.map(match => `
+                <div class="match-card bg-red-900/20 border border-red-500 rounded-lg p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-sm text-red-400">AO VIVO • ${match.minute ? `${match.minute}'` : (match.quarter ? `Q${match.quarter}` : 'Em Andamento')}</span>
+                        <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm">${match.category}</span>
+                    </div>
+                    <div class="flex justify-between items-center mb-6">
+                        <div class="text-center flex-1">
+                            <div class="w-16 h-16 bg-gray-600 rounded-full mx-auto mb-2"></div>
+                            <span class="font-semibold">${match.homeTeam}</span>
+                            <div class="text-2xl font-bold mt-2">${match.homeScore || 0}</div>
+                        </div>
+                        <div class="text-2xl font-bold mx-4">-</div>
+                        <div class="text-center flex-1">
+                            <div class="w-16 h-16 bg-gray-600 rounded-full mx-auto mb-2"></div>
+                            <span class="font-semibold">${match.awayTeam}</span>
+                            <div class="text-2xl font-bold mt-2">${match.awayScore || 0}</div>
+                        </div>
+                    </div>
+                    <div class="grid ${match.odds.draw ? 'grid-cols-3' : 'grid-cols-2'} gap-3">
+                        <button class="bet-button bg-primary hover:bg-green-600 py-3 rounded font-semibold transition-colors" 
+                                onclick="placeBet(${match.id}, 'home', ${match.odds.home})">
+                            ${match.odds.home}
+                        </button>
+                        ${match.odds.draw ? `
+                        <button class="bet-button bg-gray-700 hover:bg-gray-600 py-3 rounded font-semibold transition-colors"
+                                onclick="placeBet(${match.id}, 'draw', ${match.odds.draw})">
+                            ${match.odds.draw}
+                        </button>
+                        ` : ''}
+                        <button class="bet-button bg-secondary hover:bg-blue-600 py-3 rounded font-semibold transition-colors"
+                                onclick="placeBet(${match.id}, 'away', ${match.odds.away})">
+                            ${match.odds.away}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        loadLiveMatches();
+        
+        // Update live matches every 30 seconds
+        setInterval(loadLiveMatches, 30000);
+    </script>
+</body>
+</html>

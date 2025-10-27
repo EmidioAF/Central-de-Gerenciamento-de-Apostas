@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suporte - BetMax Brasil</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#10B981',
+                        secondary: '#3B82F6'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+    <custom-navbar></custom-navbar>
+    
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-br from-gray-800 to-gray-900 py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Central de Suporte</h1>
+            <p class="text-xl text-gray-300">Estamos aqui para ajudar você com qualquer dúvida ou problema</p>
+        </div>
+    </section>
+
+    <!-- Support Sections -->
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- FAQ -->
+                <div class="bg-gray-800 rounded-xl p-6 hover:bg-gray-700 transition-colors cursor-pointer" onclick="window.location.href='/faq.html'">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-feather="help-circle" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-center mb-3">Perguntas Frequentes</h3>
+                    <p class="text-gray-400 text-center">Encontre respostas para as dúvidas mais comuns sobre apostas, pagamentos e muito mais.</p>
+                </div>
+
+                <!-- Contact -->
+                <div class="bg-gray-800 rounded-xl p-6 hover:bg-gray-700 transition-colors cursor-pointer" onclick="window.location.href='/contato.html'">
+                    <div class="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-feather="mail" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-center mb-3">Contato</h3>
+                    <p class="text-gray-400 text-center">Entre em contato conosco através do nosso canal de atendimento exclusivo.</p>
+                </div>
+
+                <!-- Terms -->
+                <div class="bg-gray-800 rounded-xl p-6 hover:bg-gray-700 transition-colors cursor-pointer" onclick="window.location.href='/termos.html'">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-feather="file-text" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-center mb-3">Termos de Uso</h3>
+                    <p class="text-gray-400 text-center">Conheça nossos termos e condições de uso da plataforma.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Help -->
+    <section class="py-12 bg-gray-800">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-8">Ajuda Rápida</h2>
+            <div class="max-w-4xl mx-auto space-y-6">
+                <div class="bg-gray-700 rounded-lg p-6">
+                    <h3 class="text-lg font-semibold mb-3">Como fazer uma aposta?</h3>
+                    <p class="text-gray-300">Selecione o esporte, escolha o jogo, clique no botão da odd desejada e insira o valor da aposta.</p>
+                </div>
+                <div class="bg-gray-700 rounded-lg p-6">
+                    <h3 class="text-lg font-semibold mb-3">Como recarregar meu saldo?</h3>
+                    <p class="text-gray-300">Acesse a página de recarga, escolha o valor e o método de pagamento (PIX, cartão ou boleto).</p>
+                </div>
+                <div class="bg-gray-700 rounded-lg p-6">
+                    <h3 class="text-lg font-semibold mb-3">Como sacar meus ganhos?</h3>
+                    <p class="text-gray-300">Vá para a seção de saque, escolha o valor e a forma de recebimento. Processamos em até 24h.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <custom-footer></custom-footer>
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+    <script src="components/payment-modal.js"></script>
+    <script src="script.js"></script>
+<script>
+        feather.replace();
+    </script>
+</body>
+</html>

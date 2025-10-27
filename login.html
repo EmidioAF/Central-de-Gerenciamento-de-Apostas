@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - BetMax Brasil</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#10B981',
+                        secondary: '#3B82F6'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+    <custom-navbar></custom-navbar>
+    
+    <div class="container mx-auto px-4 py-16">
+        <div class="max-w-md mx-auto bg-gray-800 rounded-xl p-8 shadow-2xl">
+            <h1 class="text-3xl font-bold text-center mb-8">Entrar na Conta</h1>
+            
+            <form id="login-form" class="space-y-6">
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-300 mb-2">E-mail</label>
+                    <input type="email" id="email" name="email" required 
+                           class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:border-primary transition-colors">
+                </div>
+                
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-300 mb-2">Senha</label>
+                    <input type="password" id="password" name="password" required 
+                           class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:border-primary transition-colors">
+                </div>
+                
+                <button type="submit" class="w-full bg-primary hover:bg-green-600 text-white py-3 rounded-lg font-semibold transition-colors">
+                    Entrar
+                </button>
+                
+                <div class="text-center">
+                    <a href="/recuperar-senha.html" class="text-secondary hover:text-blue-400 transition-colors">
+                        Esqueceu sua senha?
+                    </a>
+                </div>
+            </form>
+            
+            <div class="mt-6 pt-6 border-t border-gray-700">
+                <p class="text-center text-gray-400">
+                    Não tem uma conta? 
+                    <a href="/cadastro.html" class="text-primary hover:text-green-400 font-semibold transition-colors">
+                        Cadastre-se aqui
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <custom-footer></custom-footer>
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+    <script src="components/payment-modal.js"></script>
+    <script src="script.js"></script>
+<script>
+        feather.replace();
+        
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            
+            try {
+                const response = await fetch('https://api.betmaxbrasil.com/v1/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(Object.fromEntries(formData))
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    localStorage.setItem('authToken', data.token);
+                    window.currentUser = data.user;
+                    window.location.href = '/';
+                } else {
+                    alert('E-mail ou senha incorretos!');
+                }
+            } catch (error) {
+                alert('Erro de conexão. Tente novamente.');
+            }
+        });
+    </script>
+</body>
+</html>

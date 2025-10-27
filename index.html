@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BetMax Brasil - Apostas Esportivas</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#10B981',
+                        secondary: '#3B82F6'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+    <custom-navbar></custom-navbar>
+    
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-br from-gray-800 to-gray-900 py-20">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h1 class="text-4xl md:text-6xl font-bold mb-4">
+                        Apostas Esportivas 
+                        <span class="text-primary">Inteligentes</span>
+                    </h1>
+                    <p class="text-xl text-gray-300 mb-8">
+                        Melhores odds do mercado brasileiro. Segurança e diversão garantidas!
+                    </p>
+                    <div class="flex gap-4">
+                <a href="/cadastro.html" class="bg-primary hover:bg-green-600 text-white px-8 py-3 rounded-lg font-semibold transition-colors inline-block text-center">
+                    Começar Agora
+                </a>
+                <a href="/ao-vivo.html" class="border border-secondary text-secondary hover:bg-secondary hover:text-white px-8 py-3 rounded-lg font-semibold transition-colors inline-block text-center">
+                    Ver Ao Vivo
+                </a>
+</div>
+                </div>
+                <div class="relative">
+                    <div class="bg-gray-800 rounded-xl p-6 shadow-2xl">
+                        <h3 class="text-xl font-bold mb-4">Jogo ao Vivo</h3>
+                        <div class="space-y-4">
+                            <!-- Live Match Card -->
+                            <div class="bg-gray-700 rounded-lg p-4">
+                                <div class="flex justify-between items-center mb-3">
+                                    <span class="bg-red-500 text-white px-2 py-1 rounded text-sm">AO VIVO</span>
+                                    <span class="text-gray-400">45'</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <div class="text-center">
+                                        <div class="w-12 h-12 bg-gray-600 rounded-full mx-auto mb-2"></div>
+                                        <span class="text-sm">Flamengo</span>
+                                    </div>
+                                    <div class="text-2xl font-bold">2 - 1</div>
+                                    <div class="text-center">
+                                        <div class="w-12 h-12 bg-gray-600 rounded-full mx-auto mb-2"></div>
+                                        <span class="text-sm">Palmeiras</span>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2 mt-4">
+                                    <button class="bg-primary hover:bg-green-600 py-2 rounded text-sm">1.85</button>
+                                    <button class="bg-gray-600 hover:bg-gray-500 py-2 rounded text-sm">3.40</button>
+                                    <button class="bg-secondary hover:bg-blue-600 py-2 rounded text-sm">2.10</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Sports -->
+    <section class="py-16 bg-gray-800">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Esportes em Destaque</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="bg-gray-700 rounded-lg p-6 text-center hover:bg-gray-600 transition-colors cursor-pointer">
+                    <i data-feather="activity" class="w-12 h-12 mx-auto mb-4 text-primary"></i>
+                    <h3 class="font-semibold">Futebol</h3>
+                </div>
+                <div class="bg-gray-700 rounded-lg p-6 text-center hover:bg-gray-600 transition-colors cursor-pointer">
+                    <i data-feather="basketball" class="w-12 h-12 mx-auto mb-4 text-primary"></i>
+                    <h3 class="font-semibold">Basquete</h3>
+                </div>
+                <div class="bg-gray-700 rounded-lg p-6 text-center hover:bg-gray-600 transition-colors cursor-pointer">
+                    <i data-feather="zap" class="w-12 h-12 mx-auto mb-4 text-primary"></i>
+                    <h3 class="font-semibold">F1</h3>
+                </div>
+                <div class="bg-gray-700 rounded-lg p-6 text-center hover:bg-gray-600 transition-colors cursor-pointer">
+                    <i data-feather="cpu" class="w-12 h-12 mx-auto mb-4 text-primary"></i>
+                    <h3 class="font-semibold">Esports</h3>
+                </div>
+</div>
+        </div>
+    </section>
+
+    <!-- Upcoming Matches -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Próximos Jogos</h2>
+            <div class="space-y-4" id="matches-container">
+                <!-- Matches will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <custom-footer></custom-footer>
+
+    <!-- Auth Modal -->
+    <custom-auth-modal></custom-auth-modal>
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+    <script src="components/auth-modal.js"></script>
+    <script src="components/payment-modal.js"></script>
+    <script src="script.js"></script>
+<script>
+        feather.replace();
+        // Initialize matches
+        loadMatches();
+        // Add click handlers for featured sports
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.bg-gray-700')) {
+                const sport = e.target.closest('.bg-gray-700').querySelector('h3').textContent;
+                if (sport === 'Futebol') window.location.href = '/futebol.html';
+                if (sport === 'Basquete') window.location.href = '/basquete.html';
+                if (sport === 'Esports') window.location.href = '/esports.html';
+                if (sport === 'F1') window.location.href = '/f1.html';
+            }
+        });
+</script>
+</body>
+</html>
